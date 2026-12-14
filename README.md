@@ -13,9 +13,8 @@ El CLI y la biblioteca comparten el mismo motor. El binding Python usa la biblio
 Necesitas Rust estable (1.74 o posterior), Cargo y Python 3.9 o posterior si vas a usar el binding. La primera compilación descarga `clap` desde crates.io.
 
 ```sh
-# Si ya publicaste el repositorio, sustituye tu-usuario por tu usuario de GitHub.
 git clone https://github.com/grvdo/kv.rs.git
-cd kv-rs
+cd kv.rs
 cargo test --locked
 cargo build --release
 ```
@@ -71,10 +70,12 @@ La API Python acepta claves y valores en `str` o `bytes` con el backend `ctypes`
 
 ```text
 .
-├── src/                 # motor, WAL, CLI y ABI C
-├── bindings/kv_rs.py    # binding Python
-├── tests/               # integración, recuperación y concurrencia
-├── docs/wal-format.md   # formato persistente del WAL
+├── .github/workflows/ci.yml  # CI: fmt, clippy, pruebas y humo de Python
+├── src/                      # motor, WAL, CLI y ABI C
+├── bindings/kv_rs.py         # binding Python
+├── tests/                    # integración, recuperación y concurrencia
+├── docs/wal-format.md        # formato persistente del WAL
+├── LICENSE
 ├── Cargo.toml
 └── README.md
 ```
