@@ -1,0 +1,18 @@
+[package]
+name = "kv-rs"
+version = "0.1.0"
+edition = "2021"
+description = "Embedded key-value store with a CRC-protected write-ahead log"
+license = "MIT"
+
+[dependencies]
+clap = { version = "4.5", features = ["derive", "env"] }
+
+# Keep the library and CLI names distinct for Windows debug artifacts.
+[lib]
+name = "kv_rs_core"
+crate-type = ["rlib", "cdylib"]
+
+[profile.release]
+lto = true
+strip = true
